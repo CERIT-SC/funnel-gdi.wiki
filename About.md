@@ -1,5 +1,3 @@
-# About
-
 This repository is a fork of
 [ohsu-comp-bio/funnel](https://github.com/ohsu-comp-bio/funnel/)
 that we use for developing a customised
