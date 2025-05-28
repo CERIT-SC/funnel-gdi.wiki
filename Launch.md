@@ -23,15 +23,15 @@ customisations for the launch:
 
 ```shell
 docker run -it -p 8000:8000 \
-  -v "$PWD/my-config.yaml:/app/config.yaml:ro" \
-  -v "$PWD/work/:/app/funnel-work-dir/" \
+  -v "$PWD/my-config.yaml:/opt/funnel/config.yaml:ro" \
+  -v "$PWD/work/:/opt/funnel/funnel-work-dir/" \
   -v "/var/run/docker.sock:/var/run/docker.sock" \
   funnel:latest \
-  server run -f config.yaml
+  server run -c config.yaml
 ```
 
-The default working directory inside the container is `/app/`, and the
-entrypoint is `/app/funnel`.
+The default working directory inside the container is `/opt/funnel/`, and the
+entry-point is `/app/funnel`.
 
 The command executed inside the container for the previous docker command
 example is `/app/funnel server run -f config.yaml`.
