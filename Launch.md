@@ -1,0 +1,39 @@
+By default, Funnel runs on
+[default configuration](https://github.com/CERIT-SC/funnel-gdi/blob/master/config/default-config.yaml),
+so this kind of launch would work:
+
+```shell
+docker run -it -p 8000:8000 funnel:latest server run
+```
+
+At this stage, the application is ready to accept requests:
+
+* http://localhost:8000/ -> the web-based dashboard
+* Task Execution Service API:
+  * (*use CURL command to avoid the dashboard*)
+  * `curl http://localhost:8000/service-info` -> JSON-formatted service info
+  * `curl http://localhost:8000/tasks` -> list tasks
+  * `curl http://localhost:8000/tasks/{id}` -> get specific task by its ID
+  * `curl -X POST http://localhost:8000/tasks` -> create a new task
+  * `curl -X POST http://localhost:8000/tasks/{id}:cancel` -> cancel a specific task by its ID
+
+However, a in more typical setup, which involves integration with the Docker
+daemon (by default, it executes tasks using Docker), you would need more
+customisations for the launch:
+
+```shell
+docker run -it -p 8000:8000 \
+  -v "$PWD/my-config.yaml:/app/config.yaml:ro" \
+  -v "$PWD/work/:/app/funnel-work-dir/" \
+  -v "/var/run/docker.sock:/var/run/docker.sock" \
+  funnel:latest \
+  server run -f config.yaml
+```
+
+The default working directory inside the container is `/app/`, and the
+entrypoint is `/app/funnel`.
+
+The command executed inside the container for the previous docker command
+example is `/app/funnel server run -f config.yaml`.
+
+Please refer to the configuration section for fine-tuning the setup.
