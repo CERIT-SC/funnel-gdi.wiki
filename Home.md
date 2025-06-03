@@ -11,6 +11,6 @@ If you encounter **problems** with Funnel GDI, [please report an issue here](htt
 1. [About Funnel GDI](About)
 2. [Getting started with the development](Development)
 3. [Launching the application](Launch)
-4. [Configuring the application](Configuration]
+4. [Configuring the application](Configuration)
 5. Deployment scenarios
 6. List of Funnel GDI features
