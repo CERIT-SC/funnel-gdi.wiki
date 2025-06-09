@@ -423,6 +423,7 @@ Server:
   DisableHTTPCache: true
   TaskAccess: OwnerOrAdmin
 
+  # Keep either BasicAuth or OidcAuth but not both.
   BasicAuth:
     - User: admin
       Password: admin-pass-example
