@@ -229,10 +229,11 @@ Swift:
   Disabled: true
 ```
 
-NOTE: it is not possible to disable specific use-cases of these storages.
-They support both reading (downloading) and writing (uploading). However, it
-is possible to read files from public buckets using the HTTP protocol instead,
-and disable these plugins to avoid writing.
+NOTE: it is not possible to disable specific use-cases (reading or writing) of
+these storages. However, this can be restricted by:
+* S3 role permissions (role is defined by the configured `Key` and `Secret`)
+* disabling S3 storages, and forcing users to read files from public buckets
+  using the HTTP protocol instead.
 
 ## Computation
 
