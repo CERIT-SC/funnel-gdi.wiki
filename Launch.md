@@ -36,4 +36,4 @@ entry-point is `/app/funnel`.
 The command executed inside the container for the previous docker command
 example is `/app/funnel server run -f config.yaml`.
 
-Please refer to the [configuration section](Configuration] for fine-tuning the setup.
+Please refer to the [configuration section](Configuration) for fine-tuning the setup.
