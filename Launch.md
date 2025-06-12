@@ -45,9 +45,12 @@ services:
       - ./docker-config.yaml:/opt/funnel/config.yaml:ro
 ```
 
-The default working directory inside the container is `/opt/funnel/`, and the
-entry-point is `/app/funnel`.
+> NOTE: As shown in the examples, the working directory volume path must be the same for both
+> Funnel and Docker daemon. Otherwise, the mismatch will cause errors, as Docker cannot see
+> the input/output files that Funnel downloads/uploads on behalf of the task.
 
+The default working directory inside the container is `/opt/funnel/`, and the
+entry-point is `/app/funnel`. \
 The command executed inside the container for the previous docker command
 example is `/app/funnel server run -f config.yaml`.
 
