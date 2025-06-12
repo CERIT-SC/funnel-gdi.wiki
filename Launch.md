@@ -17,17 +17,32 @@ At this stage, the application is ready to accept requests:
   * `curl -X POST http://localhost:8000/tasks` -> create a new task
   * `curl -X POST http://localhost:8000/tasks/{id}:cancel` -> cancel a specific task by its ID
 
-However, a in more typical setup, which involves integration with the Docker
-daemon (by default, it executes tasks using Docker), you would need more
-customisations for the launch:
+However, a in more typical setup, which involves integration with the **Docker daemon**
+(by default, it executes tasks using Docker), you would need more customisations for the launch:
 
 ```shell
 docker run -it -p 8000:8000 \
-  -v "$PWD/my-config.yaml:/opt/funnel/config.yaml:ro" \
-  -v "$PWD/work/:/opt/funnel/funnel-work-dir/" \
+  -v "/opt/funnel/work/:/opt/funnel/work/:rw" \
   -v "/var/run/docker.sock:/var/run/docker.sock" \
+  -v "$PWD/my-config.yaml:/opt/funnel/config.yaml:ro" \
   funnel:latest \
   server run -c config.yaml
+```
+
+Equivalent script for Docker Compose:
+
+```yaml
+services:
+  funnel:
+    container_name: funnel
+    image: funnel:latest
+    command: [server, run, -c, config.yaml]
+    ports:
+      - 127.0.0.1:8000:8000
+    volumes:
+      - /opt/funnel/work:/opt/funnel/work:rw
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./docker-config.yaml:/opt/funnel/config.yaml:ro
 ```
 
 The default working directory inside the container is `/opt/funnel/`, and the
